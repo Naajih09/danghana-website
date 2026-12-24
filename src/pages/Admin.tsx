@@ -4,6 +4,7 @@ import { supabase, supabaseReady } from '../lib/supabase';
 import { fromRow, slugify, splitList, useProducts } from '../lib/productStore';
 import { formatNaira } from '../lib/format';
 import type { Product } from '../types';
+import { useSeo } from '../lib/seo';
 
 const inputClass = 'mt-1 w-full rounded-lg border border-sand bg-white px-3 py-2 text-sm outline-none focus:border-gold';
 const labelClass = 'block text-sm font-medium';
@@ -14,6 +15,7 @@ function errorText(err: unknown): string {
 }
 
 export default function Admin() {
+  useSeo({ title: 'Owner area | Dan Ghana', path: '/admin', noindex: true });
   const [session, setSession] = useState<Session | null>(null);
   const [checking, setChecking] = useState<boolean>(supabaseReady);
 

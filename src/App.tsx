@@ -5,8 +5,10 @@ import Home from './pages/Home';
 import Collection from './pages/Collection';
 import ProductPage from './pages/ProductPage';
 import Admin from './pages/Admin';
+import { useSeo } from './lib/seo';
 
 function NotFound() {
+  useSeo({ title: 'Page not found | Dan Ghana Textile and Apparel', noindex: true });
   return (
     <section className="mx-auto max-w-xl px-6 py-24 text-center">
       <h1 className="text-4xl">Page not found</h1>

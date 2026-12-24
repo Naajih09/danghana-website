@@ -16,7 +16,7 @@ export default function ProductCard({ product, delay = 0 }: { product: Product; 
           className="relative block aspect-[4/5] overflow-hidden bg-gradient-to-br from-sand via-white to-[#EDE3D1]"
         >
           {product.image ? (
-            <img src={product.image} alt={product.name} className="h-full w-full object-cover transition duration-700 md:group-hover:scale-105" />
+            <img src={product.image} alt={`${product.name} at Dan Ghana, Kaduna`} loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-700 md:group-hover:scale-105" />
           ) : (
             <div className="flex h-full items-center justify-center">
               <span className="font-serif text-5xl text-gold/70 transition duration-500 md:group-hover:scale-110 sm:text-6xl">{initials}</span>
