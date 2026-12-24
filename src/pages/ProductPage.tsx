@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { useProducts } from '../lib/productStore';
 import { formatNaira } from '../lib/format';
 import { whatsappLink } from '../lib/whatsapp';
+import { SITE_NAME, useSeo } from '../lib/seo';
 
 export default function ProductPage() {
   const { slug } = useParams();
@@ -10,6 +11,38 @@ export default function ProductPage() {
   const product = products.find((p) => p.slug === slug);
   const [size, setSize] = useState<string>('');
   const [colour, setColour] = useState<string>('');
+
+  useSeo(
+    product
+      ? {
+          title: `${product.name} in Kaduna | ${SITE_NAME}`,
+          description:
+            product.description ||
+            `${product.name} at Dan Ghana Textile and Apparel, Kaduna. Order on WhatsApp, open daily 10am-10pm.`,
+          path: `/product/${product.slug}`,
+          image: product.image || undefined,
+          type: 'product',
+          jsonLd: {
+            '@context': 'https://schema.org',
+            '@type': 'Product',
+            name: product.name,
+            description: product.description,
+            category: product.category,
+            image: product.image || undefined,
+            brand: { '@type': 'Brand', name: SITE_NAME },
+            offers: {
+              '@type': 'Offer',
+              priceCurrency: 'NGN',
+              price: product.price,
+              availability: product.inStock
+                ? 'https://schema.org/InStock'
+                : 'https://schema.org/OutOfStock',
+              seller: { '@type': 'ClothingStore', name: SITE_NAME },
+            },
+          },
+        }
+      : { title: `Piece not found | ${SITE_NAME}`, noindex: !loading },
+  );
 
   if (loading) {
     return <section className="mx-auto max-w-xl px-6 py-24 text-center text-ink/60">Loading…</section>;
@@ -31,7 +64,7 @@ export default function ProductPage() {
     <section className="mx-auto grid max-w-6xl gap-12 px-6 py-16 md:grid-cols-2">
       <div className="aspect-[3/4] overflow-hidden bg-sand">
         {product.image ? (
-          <img src={product.image} alt={product.name} className="h-full w-full object-cover" />
+          <img src={product.image} alt={`${product.name} at Dan Ghana, Kaduna`} loading="eager" decoding="async" className="h-full w-full object-cover" />
         ) : (
           <div className="flex h-full items-center justify-center p-8 text-center font-serif text-4xl text-gold">
             {product.name}

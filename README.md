@@ -18,8 +18,8 @@ Use a new project for this store, separate from Sulexattire.
 
 ### 3. Confirm the store details
 Edit `src/config.ts`:
-- **WhatsApp number:** the card shows `+233 554 353 939`. The `+233` code is Ghana's, while Nigerian numbers use `+234`. Confirm the correct number before going live.
-- **Opening hours:** replace "Opening hours to confirm".
+- **WhatsApp number:** `+233 554 353 939` - confirmed correct by the owner (+233 prefix included).
+- **Opening hours:** open daily, 10:00am - 10:00pm.
 - **Products:** the sample items in `src/data/sampleProducts.ts` have placeholder prices. Replace them in the owner area after going live, or edit that file before deploying.
 
 ### 4. Local test (optional)
@@ -50,3 +50,21 @@ Create an empty repository named `danghana-website`, then run:
 - **Edit** changes an item. **Delete** removes it.
 - The **In stock / Unavailable** button controls whether customers can order it.
 - Changes appear on the site straight away.
+
+## SEO
+
+- Per-page titles/meta, canonical URLs, Open Graph/Twitter cards and
+  ClothingStore + Product structured data (`src/lib/seo.ts`, `index.html`).
+- `npm run build` also runs `scripts/generate-seo-files.mjs`, which writes
+  `robots.txt` (`/admin` disallowed, also `noindex` + `X-Robots-Tag`),
+  `sitemap.xml` (home, collection and every product), static shells for
+  `/collection` and `/product/:slug` with crawlable fallback content, and a
+  real `404.html`.
+- Absolute URLs come from `VITE_SITE_URL` if set, otherwise Vercel's
+  production URL at build time. Set `VITE_SITE_URL` when a custom domain is
+  added. Product URLs are read from Supabase at build time when the Supabase
+  variables are present, so redeploy after adding many new items to refresh
+  the sitemap.
+- After deploying: add the site to Google Search Console, submit
+  `/sitemap.xml`, and create a Google Business Profile for the Kaduna shop
+  (same name, address, phones and 10am-10pm hours) for local search.

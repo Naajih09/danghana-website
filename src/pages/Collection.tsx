@@ -3,12 +3,23 @@ import { useSearchParams } from 'react-router-dom';
 import { useProducts } from '../lib/productStore';
 import ProductCard from '../components/ProductCard';
 import Reveal from '../components/Reveal';
+import { useSeo } from '../lib/seo';
 
 export default function Collection() {
   const { products, loading } = useProducts();
   const [params, setParams] = useSearchParams();
 
   const active = params.get('category') ?? 'All';
+  // Canonical is always /collection so ?category=/?q= variants consolidate.
+  useSeo({
+    title:
+      active === 'All'
+        ? 'Shop Shadda, Kaftan & Babban Riga in Kaduna | Dan Ghana Collection'
+        : `${active} in Kaduna | Dan Ghana Textile and Apparel`,
+    description:
+      'Browse fabrics and apparel at Dan Ghana, Unguwar Rimi, Kaduna: shadda, yadi, kaftan, babban riga and jallabiya. Order on WhatsApp, open daily 10am-10pm.',
+    path: '/collection',
+  });
   const query = params.get('q') ?? '';
 
   const categories = useMemo(() => Array.from(new Set(products.map((p) => p.category))), [products]);

@@ -4,6 +4,7 @@ import { useProducts } from '../lib/productStore';
 import { whatsappLink } from '../lib/whatsapp';
 import ProductCard from '../components/ProductCard';
 import Reveal from '../components/Reveal';
+import { storeJsonLd, useSeo } from '../lib/seo';
 
 const tones = [
   'from-[#F5F2EB] to-[#E6D9BE] text-ink',
@@ -19,6 +20,7 @@ const steps = [
 ];
 
 export default function Home() {
+  useSeo({ path: '/', jsonLd: storeJsonLd() });
   const { products, loading } = useProducts();
   const featured = products.slice(0, 3);
   const available = products.filter((p) => p.inStock).length;

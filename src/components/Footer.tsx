@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom';
 import { STORE } from '../config';
 import { whatsappLink } from '../lib/whatsapp';
 
@@ -29,7 +28,6 @@ export default function Footer() {
       </div>
       <div className="flex items-center justify-center gap-4 border-t border-white/10 py-4 text-center text-xs text-white/50">
         <span>© {new Date().getFullYear()} {STORE.name}. All rights reserved.</span>
-        <Link to="/admin" className="hover:text-gold">Owner</Link>
       </div>
     </footer>
   );
